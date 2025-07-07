@@ -86,10 +86,21 @@ def create_certificate(name, course, font):
     x, y = center_text(draw, text, font, w)
     draw.text((x, y), text, fill="black", font=font)
 
-    filename = f"{OUTPUT_DIR}/{name.replace(' ','_')}_{key}.png"
+    # Define subpasta para o curso (remove acentos e caracteres especiais)
+    curso_folder = unicodedata.normalize("NFKD", key).encode("ASCII", "ignore").decode("ASCII")
+    curso_folder = re.sub(r"[^\w\s-]", "", curso_folder).replace(" ", "_")
+    curso_path = os.path.join(OUTPUT_DIR, curso_folder)
+
+    # Cria a subpasta, se não existir
+    ensure_dir(curso_path)
+
+    # Define o caminho final do certificado
+    clean_name = re.sub(r'[\n\r]+', '', name). strip().replace(' ', '_')
+    filename = f"{curso_path}/{clean_name}_{curso_folder}.png"
     img.save(filename)
     return filename
-'''
+
+
 def send_email(recipient, name, attachments):
     msg = EmailMessage()
     msg["Subject"] = "Certificados"
@@ -109,7 +120,8 @@ def send_email(recipient, name, attachments):
             smtp.send_message(msg)
             print(f"✅ E‑mail enviado para {recipient}")
     except Exception as e:
-'''
+        print(f"❌ Falha ao enviar e‑mail para {recipient}: {e}")
+
 def main():
     ensure_dir(OUTPUT_DIR)
     sheet = load_sheet(SHEET_PATH)
@@ -138,8 +150,8 @@ def main():
             if cert:
                 arquivos.append(cert)
 
-      #  if arquivos:
-      #      send_email(email, nome, arquivos)
+        if arquivos:
+            send_email(email, nome, arquivos)
 
 if __name__ == "__main__":
     main()
