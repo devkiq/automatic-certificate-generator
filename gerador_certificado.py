@@ -14,7 +14,6 @@ load_dotenv()
 TEMPLATE_MAP = {
     "curso exemplo 01": "./certificados_curso/certificado_exemplo_01.jpg",
     "curso exemplo 02": "./certificados_curso/certificado_exemplo_02.jpg",
-    "curso exemplo 03": "./certificados_curso/certificado_exemplo_03.jpg",
     "curso exemplo 04": "./certificados_curso/certificado_exemplo_04.jpg",
     "curso exemplo 05": "./certificados_curso/certificado_exemplo_05.jpg",
     "curso exemplo 06": "./certificados_curso/certificado_exemplo_06.jpg",
@@ -25,14 +24,17 @@ TEMPLATE_MAP = {
     "curso exemplo 11": "./certificados_curso/certificado_exemplo_11.jpg",
     "curso exemplo 12": "./certificados_curso/certificado_exemplo_12.jpg",
     "curso exemplo 13": "./certificados_curso/certificado_exemplo_13.jpg",
+    "curso exemplo 14": "./certificados_curso/certificado_exemplo_14.jpg",
+    "curso exemplo 15": "./certificados_curso/certificado_exemplo_15.jpg",
+    "curso exemplo 16": "./certificados_curso/certificado_exemplo_16.jpg",
 }
 
 # 3) Constantes de configuração
 SHEET_PATH   = "./planilha_alunos/alunos.xlsx"
-FONT_PATH    = "./fonts/SHOWG.TTF"
+FONT_PATH    = "./fonts/comici.TTF"
 FONT_SIZE    = 35
 OUTPUT_DIR   = "./certificados_gerados"
-TEXT_Y       = 330
+TEXT_Y       = 325
 
 # 4) Configuração do servidor SMTP de teste local
 SMTP_HOST = "smtp.gmail.com"         # ou outro provedor como smtp.office365.com
@@ -87,7 +89,7 @@ def create_certificate(name, course, font):
     filename = f"{OUTPUT_DIR}/{name.replace(' ','_')}_{key}.png"
     img.save(filename)
     return filename
-
+'''
 def send_email(recipient, name, attachments):
     msg = EmailMessage()
     msg["Subject"] = "Certificados"
@@ -107,8 +109,7 @@ def send_email(recipient, name, attachments):
             smtp.send_message(msg)
             print(f"✅ E‑mail enviado para {recipient}")
     except Exception as e:
-        print(f"❌ Falha ao enviar e‑mail para {recipient}: {e}")
-
+'''
 def main():
     ensure_dir(OUTPUT_DIR)
     sheet = load_sheet(SHEET_PATH)
@@ -137,8 +138,8 @@ def main():
             if cert:
                 arquivos.append(cert)
 
-        if arquivos:
-            send_email(email, nome, arquivos)
+      #  if arquivos:
+      #      send_email(email, nome, arquivos)
 
 if __name__ == "__main__":
     main()
