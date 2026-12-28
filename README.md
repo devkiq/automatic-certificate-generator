@@ -61,7 +61,7 @@ cd automatic-certificate-generator
 Install the dependencies:
 
 ```bash
-pip install openpyxl pillow python-dotenv
+pip install -r requirements.txt
 ```
 
 ## Configuration
