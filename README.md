@@ -1,5 +1,4 @@
 # Automatic Certificate Generator
-
 ## Overview
 
 A Python automation tool designed to simplify certificate generation
